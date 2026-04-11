@@ -4,8 +4,8 @@
   "description": "Complete Express.js backend for food delivery app with Razorpay integration",
   "main": "server.js",
   "scripts": {
-  "start": "node server.js"
-},
+   "start": "node server.js"
+  },
   "keywords": [
     "food-delivery",
     "express",
