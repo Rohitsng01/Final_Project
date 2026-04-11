@@ -1,0 +1,331 @@
+/**
+ * QUICK API TESTING EXAMPLES
+ *
+ * Copy-paste these curl commands or use in Postman
+ * Replace placeholders with actual values
+ */
+
+// ============================================
+// AUTHENTICATION
+// ============================================
+
+// 1. REGISTER USER
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "password": "password123",
+  "phone": "9876543210"
+}
+
+// 2. LOGIN
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@gmail.com",
+  "password": "Rohit@12345"
+}
+
+// Save the returned 'token' for authenticated requests
+
+// 3. GET CURRENT USER
+GET http://localhost:5000/api/auth/me
+Authorization: Bearer <your_token_here>
+
+// ============================================
+// USER ROUTES
+// ============================================
+
+// 4. GET PROFILE
+GET http://localhost:5000/api/users/profile
+Authorization: Bearer <your_token_here>
+
+// 5. UPDATE PROFILE
+PUT http://localhost:5000/api/users/profile
+Authorization: Bearer <your_token_here>
+Content-Type: application/json
+
+{
+  "name": "Updated Name",
+  "phone": "9999999999"
+}
+
+// 6. ADD ADDRESS
+POST http://localhost:5000/api/users/address
+Authorization: Bearer <your_token_here>
+Content-Type: application/json
+
+{
+  "address": "123 Main Street, City"
+}
+
+// 7. GET ADDRESSES
+GET http://localhost:5000/api/users/addresses
+Authorization: Bearer <your_token_here>
+
+// 8. DELETE ADDRESS
+DELETE http://localhost:5000/api/users/address
+Authorization: Bearer <your_token_here>
+Content-Type: application/json
+
+{
+  "address": "123 Main Street, City"
+}
+
+// 9. GET ORDER HISTORY
+GET http://localhost:5000/api/users/orders
+Authorization: Bearer <your_token_here>
+
+// ============================================
+// RESTAURANTS (PUBLIC)
+// ============================================
+
+// 10. GET ALL RESTAURANTS
+GET http://localhost:5000/api/restaurants
+
+// 11. GET RESTAURANT BY ID
+GET http://localhost:5000/api/restaurants/652a1b2c3d4e5f6g7h8i9j0k
+
+// 12. SEARCH RESTAURANTS
+GET http://localhost:5000/api/restaurants/search?query=spice
+
+// ============================================
+// FOOD ITEMS (PUBLIC)
+// ============================================
+
+// 13. GET ALL FOOD ITEMS
+GET http://localhost:5000/api/food
+
+// 14. GET FOOD BY ID
+GET http://localhost:5000/api/food/652a1b2c3d4e5f6g7h8i9j0k
+
+// 15. GET FOOD BY CATEGORY
+GET http://localhost:5000/api/food/category/tiffin
+// Categories: tiffin, sweets, ice-cream, fast food
+
+// 16. GET FOOD BY RESTAURANT
+GET http://localhost:5000/api/food/restaurant/652a1b2c3d4e5f6g7h8i9j0k
+
+// 17. SEARCH FOOD
+GET http://localhost:5000/api/food/search?query=butter
+
+// ============================================
+// ORDERS (PROTECTED)
+// ============================================
+
+// 18. CREATE ORDER
+POST http://localhost:5000/api/orders
+Authorization: Bearer <your_token_here>
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "food": "652a1b2c3d4e5f6g7h8i9j0k",
+      "quantity": 2
+    },
+    {
+      "food": "652a1b2c3d4e5f6g7h8i9j0l",
+      "quantity": 1
+    }
+  ],
+  "totalPrice": 570,
+  "deliveryAddress": "123 Main Street"
+}
+
+// 19. GET USER ORDERS
+GET http://localhost:5000/api/orders
+Authorization: Bearer <your_token_here>
+
+// 20. GET ORDER BY ID
+GET http://localhost:5000/api/orders/652a1b2c3d4e5f6g7h8i9j0m
+Authorization: Bearer <your_token_here>
+
+// 21. CANCEL ORDER
+PUT http://localhost:5000/api/orders/652a1b2c3d4e5f6g7h8i9j0m/cancel
+Authorization: Bearer <your_token_here>
+
+// ============================================
+// PAYMENTS (PROTECTED)
+// ============================================
+
+// 22. CREATE RAZORPAY ORDER
+POST http://localhost:5000/api/payments/create-order
+Authorization: Bearer <your_token_here>
+Content-Type: application/json
+
+{
+  "orderId": "652a1b2c3d4e5f6g7h8i9j0m"
+}
+
+// Response will have razorpayOrder and key for frontend
+
+// 23. VERIFY PAYMENT (After successful payment)
+POST http://localhost:5000/api/payments/verify
+Authorization: Bearer <your_token_here>
+Content-Type: application/json
+
+{
+  "razorpay_order_id": "order_12345",
+  "razorpay_payment_id": "pay_12345",
+  "razorpay_signature": "signature_hash"
+}
+
+// 24. GET PAYMENT DETAILS
+GET http://localhost:5000/api/payments/details/652a1b2c3d4e5f6g7h8i9j0m
+Authorization: Bearer <your_token_here>
+
+// ============================================
+// ADMIN ROUTES (ADMIN ONLY)
+// ============================================
+
+// Login with admin account first:
+// Email: admin@gmail.com
+// Password: Rohit@12345
+
+// 25. CREATE RESTAURANT (with image upload)
+POST http://localhost:5000/api/admin/restaurants
+Authorization: Bearer <admin_token_here>
+Content-Type: multipart/form-data
+
+{
+  "name": "Pizza Palace",
+  "description": "Authentic Italian pizzas",
+  "location": "Downtown",
+  "image": <file>
+}
+
+// 26. UPDATE RESTAURANT
+PUT http://localhost:5000/api/admin/restaurants/652a1b2c3d4e5f6g7h8i9j0n
+Authorization: Bearer <admin_token_here>
+Content-Type: multipart/form-data
+
+{
+  "name": "Pizza Palace 2",
+  "description": "Best pizzas in town",
+  "location": "Uptown",
+  "image": <file_optional>
+}
+
+// 27. DELETE RESTAURANT
+DELETE http://localhost:5000/api/admin/restaurants/652a1b2c3d4e5f6g7h8i9j0n
+Authorization: Bearer <admin_token_here>
+
+// 28. CREATE FOOD ITEM (with image)
+POST http://localhost:5000/api/admin/food
+Authorization: Bearer <admin_token_here>
+Content-Type: multipart/form-data
+
+{
+  "name": "Margherita Pizza",
+  "description": "Tomato, mozzarella, basil",
+  "price": 300,
+  "category": "fast food",
+  "restaurant": "652a1b2c3d4e5f6g7h8i9j0o",
+  "image": <file>
+}
+
+// 29. UPDATE FOOD ITEM
+PUT http://localhost:5000/api/admin/food/652a1b2c3d4e5f6g7h8i9j0p
+Authorization: Bearer <admin_token_here>
+Content-Type: multipart/form-data
+
+{
+  "name": "Margherita Pizza Updated",
+  "price": 350,
+  "isAvailable": true
+}
+
+// 30. DELETE FOOD ITEM
+DELETE http://localhost:5000/api/admin/food/652a1b2c3d4e5f6g7h8i9j0p
+Authorization: Bearer <admin_token_here>
+
+// 31. GET ALL ORDERS (ADMIN)
+GET http://localhost:5000/api/admin/orders
+Authorization: Bearer <admin_token_here>
+
+// 32. UPDATE ORDER STATUS
+PUT http://localhost:5000/api/admin/orders/652a1b2c3d4e5f6g7h8i9j0q/status
+Authorization: Bearer <admin_token_here>
+Content-Type: application/json
+
+{
+  "status": "confirmed"
+}
+
+// Status values: pending, confirmed, delivered, cancelled
+
+// 33. GET ALL USERS
+GET http://localhost:5000/api/admin/users
+Authorization: Bearer <admin_token_here>
+
+// 34. GET DASHBOARD STATS
+GET http://localhost:5000/api/admin/stats
+Authorization: Bearer <admin_token_here>
+
+// ============================================
+// CURL EXAMPLES (for terminal)
+// ============================================
+
+/*
+# Register User
+curl -X POST http://localhost:5000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"name":"John","email":"john@example.com","password":"pass123","phone":"9876543210"}'
+
+# Login
+curl -X POST http://localhost:5000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"admin@gmail.com","password":"Rohit@12345"}'
+
+# Get restaurants
+curl http://localhost:5000/api/restaurants
+
+# Get profile (with token)
+curl -H "Authorization: Bearer YOUR_TOKEN" \
+  http://localhost:5000/api/users/profile
+
+# Create order
+curl -X POST http://localhost:5000/api/orders \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "items":[{"food":"FOOD_ID","quantity":2}],
+    "totalPrice":500,
+    "deliveryAddress":"123 Main St"
+  }'
+*/
+
+// ============================================
+// TESTING TIPS
+// ============================================
+
+/*
+1. Use Postman or Insomnia for testing
+2. Copy token from login response
+3. Paste in Authorization header as "Bearer <token>"
+4. For file uploads, use "form-data" instead of JSON
+5. Check server console for errors
+6. Verify MongoDB Atlas has data (Collections tab)
+7. Use `/health` endpoint to check if server is running
+*/
+
+// ============================================
+// MANUAL TESTING WORKFLOW
+// ============================================
+
+/*
+1. Start server: npm start
+2. Register new user at /api/auth/register
+3. Login with email/password to get token
+4. View profile with token at /api/auth/me
+5. Add address at /api/users/address
+6. Browse restaurants and food items
+7. Create order with food items and address
+8. Proceed to payment (need Razorpay keys)
+9. Login as admin to manage restaurants/food
+10. View all orders as admin
+*/
