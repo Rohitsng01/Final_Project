@@ -6,14 +6,29 @@ const Order = require('../models/Order');
  * Payment Controller - Razorpay Integration
  */
 
-const razorpay = new Razorpay({
-  key_id: process.env.RAZORPAY_KEY_ID,
-  key_secret: process.env.RAZORPAY_KEY_SECRET
-});
+// Initialize Razorpay only if credentials are available
+let razorpay = null;
+if (process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET) {
+  razorpay = new Razorpay({
+    key_id: process.env.RAZORPAY_KEY_ID,
+    key_secret: process.env.RAZORPAY_KEY_SECRET
+  });
+  console.log('✅ Razorpay initialized successfully');
+} else {
+  console.log('⚠️  Razorpay credentials not configured. Payment features will be disabled.');
+}
 
 // Create Razorpay Order
 exports.createPaymentOrder = async (req, res) => {
   try {
+    // Check if Razorpay is configured
+    if (!razorpay) {
+      return res.status(503).json({
+        success: false,
+        message: 'Payment service is not configured yet. Please contact support.'
+      });
+    }
+
     const { orderId } = req.body;
 
     const order = await Order.findById(orderId);
@@ -63,6 +78,14 @@ exports.createPaymentOrder = async (req, res) => {
 // Verify Payment
 exports.verifyPayment = async (req, res) => {
   try {
+    // Check if Razorpay is configured
+    if (!razorpay) {
+      return res.status(503).json({
+        success: false,
+        message: 'Payment service is not configured yet. Please contact support.'
+      });
+    }
+
     const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
 
     // Verify signature
