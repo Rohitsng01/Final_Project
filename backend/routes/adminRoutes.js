@@ -2,6 +2,7 @@ const express = require('express');
 const adminController = require('../controllers/adminController');
 const auth = require('../middleware/auth');
 const roleCheck = require('../middleware/roleCheck');
+const superAdminOnly = require('../middleware/superAdminOnly');
 const upload = require('../middleware/upload');
 
 const router = express.Router();
@@ -12,7 +13,7 @@ const router = express.Router();
 
 // Apply auth and role check to all routes
 router.use(auth);
-router.use(roleCheck(['admin']));
+router.use(roleCheck(['admin', 'super_admin']));
 
 // ============================================
 // RESTAURANT MANAGEMENT
@@ -44,11 +45,20 @@ router.put('/orders/:id/status', adminController.updateOrderStatus);
 // ============================================
 
 router.get('/users', adminController.getAllUsers);
+router.get('/user/:id/analytics', adminController.getUserAnalytics);
+
+// Super Admin only routes — double-protected
+router.delete('/users/:id', superAdminOnly, adminController.deleteUser);
+router.put('/promote/:id', superAdminOnly, adminController.promoteUser);
+router.put('/demote/:id', superAdminOnly, adminController.demoteUser);
 
 // ============================================
-// DASHBOARD
+// DASHBOARD & ML FORECASTING
 // ============================================
 
 router.get('/stats', adminController.getDashboardStats);
+router.get('/ml/predictions', adminController.getMLPredictions);
+router.post('/ml/predict-demand', adminController.predictFutureDemand);
 
 module.exports = router;
+

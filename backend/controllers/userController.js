@@ -56,18 +56,23 @@ exports.updateProfile = async (req, res) => {
 // Add Address
 exports.addAddress = async (req, res) => {
   try {
-    const { address } = req.body;
+    // Allow both single string or structured object
+    const newAddress = req.body;
+    let addressToPush = newAddress;
 
-    if (!address) {
-      return res.status(400).json({
-        success: false,
-        message: 'Address is required'
-      });
+    if (newAddress.address) {
+      // Legacy string format
+      addressToPush = { fullAddress: newAddress.address };
+    } else {
+      // Create fullAddress for display purposes if not present
+      const { houseNo, landmark, area, city, state, pincode } = newAddress;
+      const fullAddrStr = `${houseNo}, ${landmark ? landmark + ', ' : ''}${area}, ${city}, ${state} - ${pincode}`;
+      addressToPush.fullAddress = fullAddrStr;
     }
 
     const user = await User.findByIdAndUpdate(
       req.user.id,
-      { $push: { addresses: address } },
+      { $push: { addresses: addressToPush } },
       { new: true }
     );
 
@@ -123,11 +128,22 @@ exports.getOrderHistory = async (req, res) => {
 // Delete Address
 exports.deleteAddress = async (req, res) => {
   try {
-    const { address } = req.body;
+    const { addressId, address } = req.body;
+    let updateQuery;
+
+    if (addressId) {
+      // New format: delete by subdocument _id
+      updateQuery = { $pull: { addresses: { _id: addressId } } };
+    } else if (address) {
+      // Legacy string format
+      updateQuery = { $pull: { addresses: address } };
+    } else {
+      return res.status(400).json({ success: false, message: 'Address identifier required' });
+    }
 
     const user = await User.findByIdAndUpdate(
       req.user.id,
-      { $pull: { addresses: address } },
+      updateQuery,
       { new: true }
     );
 

@@ -8,9 +8,10 @@ const router = express.Router();
  */
 
 router.get('/', foodController.getAllFood);
-router.get('/:id', foodController.getFoodById);
+router.get('/search', foodController.searchFood);
 router.get('/category/:category', foodController.getFoodByCategory);
 router.get('/restaurant/:restaurantId', foodController.getFoodByRestaurant);
-router.get('/search', foodController.searchFood);
+router.get('/recommended', foodController.getRecommendedFood);
+router.get('/:id', foodController.getFoodById);
 
 module.exports = router;

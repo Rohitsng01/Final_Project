@@ -14,6 +14,7 @@ const userSchema = new mongoose.Schema(
       required: [true, 'Email is required'],
       unique: true,
       lowercase: true,
+      trim: true,
       match: [/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/, 'Invalid email'],
       index: true,
     },
@@ -25,9 +26,13 @@ const userSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ['user', 'admin'],
+      enum: ['user', 'admin', 'super_admin'],
       default: 'user',
       index: true,
+    },
+    isSuperAdmin: {
+      type: Boolean,
+      default: false,
     },
     phone: {
       type: String,
@@ -36,8 +41,15 @@ const userSchema = new mongoose.Schema(
     },
     addresses: [
       {
-        type: String,
-        default: '',
+        houseNo: String,
+        landmark: String,
+        area: String,
+        city: String,
+        state: String,
+        pincode: String,
+        latitude: Number,
+        longitude: Number,
+        fullAddress: String
       },
     ],
     isActive: {

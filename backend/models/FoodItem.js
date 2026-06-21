@@ -43,6 +43,14 @@ const foodItemSchema = new mongoose.Schema(
       default: true,
       index: true,
     },
+    rating: {
+      type: Number,
+      default: 4.5,
+    },
+    numReviews: {
+      type: Number,
+      default: 0,
+    },
   },
   {
     timestamps: true,

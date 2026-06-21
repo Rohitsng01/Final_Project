@@ -8,7 +8,7 @@ const FoodItem = require('../models/FoodItem');
 // Create Order
 exports.createOrder = async (req, res) => {
   try {
-    const { items, totalPrice, deliveryAddress } = req.body;
+    const { items, totalPrice, deliveryAddress, paymentMethod } = req.body;
     const userId = req.user.id;
 
     if (!items || !Array.isArray(items) || items.length === 0) {
@@ -51,12 +51,14 @@ exports.createOrder = async (req, res) => {
     }
 
     // Create order
+    const isCod = paymentMethod === 'cod';
     const order = new Order({
       user: userId,
       items: validatedItems,
       totalPrice,
       deliveryAddress,
-      status: 'pending',
+      paymentMethod: paymentMethod || 'cod',
+      status: isCod ? 'confirmed' : 'pending',
       paymentStatus: 'pending'
     });
 

@@ -1,9 +1,63 @@
-node_modules/
-.env
-.env.local
-.env.*.local
-.DS_Store
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+# Dependency directories
+**/node_modules/
+**/bower_components/
+
+# Environment files and credentials (API keys, Stripe secrets, Database URIs)
+**/.env
+**/.env.local
+**/.env.development.local
+**/.env.test.local
+**/.env.production.local
+**/.env.*.local
+**/local.properties
+**/*.keystore
+!**/debug.keystore
+
+# Logs and debug files
+**/*.log
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+**/pnpm-debug.log*
+
+# Editor / IDE configurations
+**/.vscode/
+**/.idea/
+**/*.suo
+**/*.ntvs*
+**/*.njsproj
+**/*.sln
+**/*.swp
+
+# OS-specific files
+**/.DS_Store
+**/Thumbs.db
+
+# Diagnostic / testing coverage reports
+**/coverage/
+**/.nyc_output/
+
+# React Native & Expo build outputs
+**/.expo/
+**/web-build/
+**/android/build/
+**/ios/build/
+**/DerivedData/
+**/*.jsbundle
+**/metro.config.js.map
+**/.metro-health-check*
+
+# Python & Machine Learning caches/virtual envs
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+**/.ipynb_checkpoints/
+**/.venv/
+**/env/
+**/venv/
+**/ENV/
+
+# Local uploads and media storage
+**/backend/uploads/*
+!**/backend/uploads/.gitkeep

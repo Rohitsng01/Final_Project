@@ -8,7 +8,13 @@ const jwt = require('jsonwebtoken');
 // Generate JWT Token
 const generateToken = (user) => {
   return jwt.sign(
-    { id: user._id, email: user.email, role: user.role },
+    {
+      id: user._id,
+      email: user.email,
+      role: user.role,
+      isSuperAdmin: user.isSuperAdmin || false,
+      name: user.name,
+    },
     process.env.JWT_SECRET,
     { expiresIn: '7d' }
   );
@@ -58,7 +64,10 @@ exports.register = async (req, res) => {
         id: user._id,
         name: user.name,
         email: user.email,
-        role: user.role
+        phone: user.phone,
+        role: user.role,
+        isSuperAdmin: user.isSuperAdmin,
+        addresses: user.addresses || []
       }
     });
   } catch (error) {
@@ -114,7 +123,10 @@ exports.login = async (req, res) => {
         id: user._id,
         name: user.name,
         email: user.email,
-        role: user.role
+        phone: user.phone,
+        role: user.role,
+        isSuperAdmin: user.isSuperAdmin,
+        addresses: user.addresses || []
       }
     });
   } catch (error) {

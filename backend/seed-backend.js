@@ -23,6 +23,28 @@ async function seedData() {
     await FoodItem.deleteMany({});
     console.log('✓ Collections cleared\n');
 
+    // Create Super Admin User
+    console.log('👑 Creating super admin user...');
+    const superAdmin = new User({
+      name: 'Super Admin',
+      email: 'superadmin@foodapp.com',
+      password: 'Rohit@12345',
+      role: 'super_admin',
+      isSuperAdmin: true,
+      phone: '9999999999',
+      addresses: [{
+        houseNo: 'HQ',
+        landmark: 'Near City Center',
+        area: 'Central District',
+        city: 'Metropolis',
+        state: 'State',
+        pincode: '400001',
+        fullAddress: 'Central HQ Building, Central District, Metropolis'
+      }]
+    });
+    await superAdmin.save();
+    console.log('✓ Super admin user created\n');
+
     // Create Admin User
     console.log('👤 Creating admin user...');
     const admin = new User({
@@ -31,10 +53,19 @@ async function seedData() {
       password: 'Rohit@12345',
       role: 'admin',
       phone: '9876543210',
-      addresses: ['123 Admin Street, Tech City']
+      addresses: [{
+        houseNo: '123',
+        landmark: 'Near Tech Park',
+        area: 'Tech City',
+        city: 'Tech City',
+        state: 'Tech State',
+        pincode: '400001',
+        fullAddress: '123 Admin Street, Tech City'
+      }]
     });
     await admin.save();
     console.log('✓ Admin user created\n');
+
 
     // Create Restaurants
     console.log('🏪 Creating restaurants...');
@@ -120,6 +151,7 @@ async function seedData() {
     console.log('✅ SEEDING COMPLETED SUCCESSFULLY');
     console.log('═'.repeat(50));
     console.log('\n📋 Summary:');
+    console.log(`  ✓ 1 Super Admin User (superadmin@foodapp.com / Rohit@12345)`);
     console.log(`  ✓ 1 Admin User (admin@gmail.com / Rohit@12345)`);
     console.log(`  ✓ 2 Restaurants`);
     console.log(`  ✓ 6 Food Items\n`);

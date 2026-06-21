@@ -15,6 +15,9 @@ router.put('/profile', auth, userController.updateProfile);
 router.post('/address', auth, userController.addAddress);
 router.get('/addresses', auth, userController.getAddresses);
 router.delete('/address', auth, userController.deleteAddress);
+// Aliases for frontend compatibility
+router.post('/addresses', auth, userController.addAddress);
+router.delete('/addresses', auth, userController.deleteAddress);
 
 router.get('/orders', auth, userController.getOrderHistory);
 
